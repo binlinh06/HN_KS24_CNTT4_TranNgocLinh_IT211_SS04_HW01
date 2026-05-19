@@ -1,0 +1,30 @@
+Phần 1 – Phân tích logic
+
+Nguyên nhân client nhận về chuỗi dạng:
+
+[Movie@3a1b2c3d, Movie@4f2e1a0b]
+
+thay vì JSON là do dòng:
+
+return movies.toString();
+Giải thích
+movies là một List<Movie>.
+Khi gọi toString() trên List, Java sẽ gọi tiếp toString() của từng object Movie.
+Nhưng class Movie không override phương thức toString().
+Vì vậy Java sử dụng toString() mặc định của class Object, kết quả sẽ có dạng:
+TênClass@địa_chỉ_bộ_nhớ
+
+Ví dụ:
+
+Movie@3a1b2c3d
+Gốc rễ vấn đề
+
+API đang trả về kiểu:
+
+String
+
+thay vì trả về:
+
+List<Movie>
+
+Trong Spring Boot, nếu controller trả về object hoặc list object, framework sẽ tự động dùng Jackson để chuyển thành JSON hợp lệ.
